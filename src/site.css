@@ -230,26 +230,23 @@ body.ready .loading {
 }
 
 body:not(.wide) .dock {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px 5px;
   width:min(480px,calc(100vw - var(--gutter-l) - var(--gutter-r)));
-  gap:5px;
-  padding:8px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  scroll-padding-inline:8px;
-  overscroll-behavior-x:contain;
-  scrollbar-width:none
-}
-
-body:not(.wide) .dock::-webkit-scrollbar {
-  display:none
-}
-
-body:not(.wide) .dock .tool {
-  flex:1 0 52px
+  padding:8px
 }
 
 body:not(.wide) .dock .modes {
-  flex:2 0 102px
+  grid-column:span 2
+}
+
+body:not(.wide) .dock .sep {
+  display:none
+}
+
+body:not(.wide) .sheet {
+  bottom:calc(158px + var(--safe-b))
 }
 
 .tool {
