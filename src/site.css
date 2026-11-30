@@ -232,13 +232,31 @@ body.ready .loading {
 body:not(.wide) .dock {
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:6px 5px;
+  gap:5px;
   width:min(480px,calc(100vw - var(--gutter-l) - var(--gutter-r)));
-  padding:8px
+  padding:7px
 }
 
 body:not(.wide) .dock .modes {
-  grid-column:span 2
+  display:contents
+}
+
+body:not(.wide) .dock .modes .thumb {
+  display:none
+}
+
+body:not(.wide) .dock .mode[aria-checked=true] {
+  background:var(--accent-soft)
+}
+
+body:not(.wide) .dock .tool,body:not(.wide) .dock .mode {
+  padding:6px 2px 5px;
+  font-size:10.5px
+}
+
+body:not(.wide) .dock .tool svg,body:not(.wide) .dock .mode svg {
+  width:21px;
+  height:21px
 }
 
 body:not(.wide) .dock .sep {
@@ -246,7 +264,7 @@ body:not(.wide) .dock .sep {
 }
 
 body:not(.wide) .sheet {
-  bottom:calc(158px + var(--safe-b))
+  bottom:calc(147px + var(--safe-b))
 }
 
 .tool {
